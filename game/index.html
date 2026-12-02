@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYPESETTER — The Letterpress</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">✒ TYPESETTER <span>The Letterpress</span></div>
+    <div class="stats">
+      <div class="stat"><label>DAY CLOCK</label><b id="clock">2:30</b></div>
+      <div class="stat"><label>COINS</label><b id="coins">0</b></div>
+      <div class="stat"><label>ORDERS</label><b id="orders">0 / 6</b></div>
+    </div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-card">
+      <p class="kicker">A WORD GAME FROM THE PRINT SHOP · EST. 1894</p>
+      <h1>TYPESETTER</h1>
+      <p class="tagline">Set the words. Mind the type. Mind the clock.</p>
+      <div class="rules">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Fill the order.</b> Each order card asks for one word: a kind of word (ANIMAL, FRUIT, COLOUR, FOOD, PLACE or THING) and a length. Set a word from the order book that matches both.</li>
+          <li><b>Click tiles or type A–Z</b> to set letters on the composing stick. <b>Backspace</b> takes one back, <b>Enter</b> prints.</li>
+          <li><b class="twist">THE TWIST — letters are metal type.</b> Every letter you print is USED UP: it leaves your case for good. A long word pays more but eats more type, and the foundry only sends fresh letters when an order is filled. Spend your type wisely.</li>
+          <li><b>RECASE</b> swaps one tile for a fresh letter (3 a day). <b>PASS</b> skips an order (2 a day). A delivery van brings one fresh tile every 25 seconds.</li>
+          <li><b>The day is 2½ minutes, 6 orders.</b> Coins are 10 per letter, +15 for a word of 6 letters or more. Fill all six before the clock runs out for the Master Printer rating.</li>
+        </ol>
+      </div>
+      <button id="startBtn" class="big-btn">▶ &nbsp;START THE DAY</button>
+      <p class="controls-note">Mouse or keyboard · no sound needed · nothing leaves this page</p>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="banner" class="banner" hidden></div>
+    <div class="play-grid">
+      <div class="left-col">
+        <div id="orderCard" class="order-card">
+          <div class="order-head"><span id="orderNo">ORDER № 1</span><span id="orderDots" class="dots"></span></div>
+          <div class="order-ask">Set a <b id="orderLength">5</b>-letter word</div>
+          <div id="orderCategory" class="category-badge">ANIMAL</div>
+          <p id="orderBook" class="order-book">The order book holds 64 ANIMAL words.</p>
+          <p id="nextUp" class="next-up">Next up: a 4-letter FOOD</p>
+        </div>
+        <div class="printed-log">
+          <h3>PRINTED TODAY</h3>
+          <ul id="printedList"><li class="empty">Nothing off the press yet.</li></ul>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="stick-wrap">
+          <label>COMPOSING STICK — your word</label>
+          <div id="stick" class="stick"></div>
+          <p id="feedback" class="feedback hint">Set letters from your type case.</p>
+        </div>
+        <div class="tray-wrap">
+          <label>TYPE CASE — click a tile or type its letter</label>
+          <div id="tray" class="tray"></div>
+        </div>
+        <div class="actions">
+          <button id="printBtn" class="big-btn">⎙ &nbsp;PRINT</button>
+          <button id="clearBtn" class="small-btn">CLEAR</button>
+          <button id="recaseBtn" class="small-btn">RECASE (<span id="recaseLeft">3</span>)</button>
+          <button id="passBtn" class="small-btn">PASS (<span id="passLeft">2</span>)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End-of-day screen -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="title-card">
+      <p class="kicker">THE DAY IS DONE · THE PRESS FALLS SILENT</p>
+      <h1 id="endRating">MASTER PRINTER</h1>
+      <p class="tagline" id="endSummary">You earned 240 coins and filled 5 of 6 orders.</p>
+      <div class="report">
+        <div class="report-row"><span>Coins earned</span><b id="endCoins">240</b></div>
+        <div class="report-row"><span>Orders filled</span><b id="endOrders">5 / 6</b></div>
+        <div class="report-row"><span>Best word</span><b id="endBest">TIGER</b></div>
+        <div class="report-row"><span>Time left</span><b id="endTime">0:00</b></div>
+      </div>
+      <h3 class="printed-head">WORDS OFF THE PRESS</h3>
+      <ul id="endPrinted" class="end-printed"></ul>
+      <button id="againBtn" class="big-btn">↻ &nbsp;ANOTHER DAY</button>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
