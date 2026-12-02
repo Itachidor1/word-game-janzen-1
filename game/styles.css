@@ -1,0 +1,127 @@
+/* TYPESETTER — a 19th-century print shop: cream paper, ink navy, press red. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #efe6cf; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1f2a44;
+  overflow: hidden;
+}
+#app { max-width: 1280px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+
+/* ---- top bar ---- */
+#topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; border-bottom: 3px double #1f2a44;
+}
+.brand { font-size: 26px; font-weight: bold; letter-spacing: 3px; }
+.brand span { font-size: 14px; letter-spacing: 2px; color: #b3402a; font-style: italic; }
+.stats { display: flex; gap: 28px; }
+.stat label { display: block; font-size: 11px; letter-spacing: 2px; color: #6b6252; font-family: Arial, sans-serif; }
+.stat b { font-size: 26px; }
+
+/* ---- screens ---- */
+.screen { flex: 1; overflow: auto; padding: 18px 20px; }
+.title-card {
+  max-width: 760px; margin: 0 auto; text-align: center;
+  background: #f8f1de; border: 2px solid #1f2a44; outline: 6px solid #f8f1de;
+  outline-offset: -10px; padding: 28px 40px 24px;
+  box-shadow: 0 8px 24px rgba(31, 42, 68, .25);
+}
+.kicker { font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 3px; color: #b3402a; margin: 0 0 6px; }
+h1 { font-size: 64px; letter-spacing: 8px; margin: 0 0 4px; }
+.tagline { font-style: italic; font-size: 18px; margin: 0 0 18px; }
+.rules { text-align: left; border-top: 1px solid #b8ab8d; border-bottom: 1px solid #b8ab8d; padding: 6px 0 10px; margin-bottom: 20px; }
+.rules h2 { font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 3px; margin: 10px 0 4px; }
+.rules ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.twist { color: #b3402a; }
+.big-btn {
+  font-family: Georgia, serif; font-size: 22px; font-weight: bold; letter-spacing: 2px;
+  background: #b3402a; color: #f8f1de; border: 2px solid #7e2a1b;
+  padding: 12px 34px; cursor: pointer; box-shadow: 0 4px 0 #7e2a1b;
+}
+.big-btn:hover { background: #c64a31; }
+.big-btn:active { transform: translateY(3px); box-shadow: none; }
+.controls-note { font-family: Arial, sans-serif; font-size: 12px; color: #6b6252; margin: 14px 0 0; }
+
+/* ---- play layout ---- */
+.play-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; height: 100%; }
+.left-col, .right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.order-card {
+  background: #f8f1de; border: 2px solid #1f2a44; padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(31, 42, 68, .2);
+}
+.order-head { display: flex; justify-content: space-between; font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 2px; color: #6b6252; }
+.dots { letter-spacing: 4px; color: #b3402a; }
+.order-ask { font-size: 26px; margin: 10px 0 6px; }
+.category-badge {
+  display: inline-block; background: #1f2a44; color: #f8f1de;
+  font-family: Arial, sans-serif; font-size: 22px; font-weight: bold; letter-spacing: 4px;
+  padding: 6px 16px; margin: 2px 0 8px;
+}
+.order-book { font-size: 15px; font-style: italic; margin: 4px 0; }
+.next-up { font-family: Arial, sans-serif; font-size: 13px; color: #6b6252; margin: 6px 0 0; }
+.printed-log {
+  background: #f8f1de; border: 1px solid #b8ab8d; padding: 12px 16px; flex: 1;
+}
+.printed-log h3, .printed-head { font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 3px; margin: 0 0 8px; }
+.printed-log ul, .end-printed { list-style: none; margin: 0; padding: 0; font-size: 16px; line-height: 1.7; }
+.printed-log li.empty { font-style: italic; color: #6b6252; }
+.printed-log li b { letter-spacing: 2px; }
+.printed-log li span { float: right; color: #b3402a; font-weight: bold; }
+
+/* ---- composing stick, tray, actions ---- */
+.stick-wrap label, .tray-wrap label {
+  display: block; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 2px; color: #6b6252; margin-bottom: 8px;
+}
+.stick {
+  display: flex; gap: 8px; min-height: 74px; align-items: center;
+  background: #2b2118; border: 3px solid #1f2a44; padding: 10px 14px;
+}
+.stick .slot {
+  width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+  background: #f8f1de; color: #1f2a44; font-size: 36px; font-weight: bold;
+  border-bottom: 5px solid #b8ab8d;
+}
+.stick .slot.empty { background: transparent; border: 2px dashed #6b6252; border-bottom-width: 2px; }
+.feedback { font-size: 17px; margin: 10px 0 0; min-height: 24px; }
+.feedback.good { color: #2e7d32; font-weight: bold; }
+.feedback.bad { color: #b3402a; font-weight: bold; }
+.feedback.hint { color: #4a4438; font-style: italic; }
+.tray {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px;
+  background: #f8f1de; border: 2px solid #1f2a44; padding: 12px;
+}
+.tile {
+  height: 56px; font-family: Georgia, serif; font-size: 28px; font-weight: bold;
+  background: #3a3f4a; color: #f8f1de; border: 1px solid #1f2a44;
+  border-bottom: 5px solid #141821; cursor: pointer;
+}
+.tile:hover { background: #4a5060; }
+.tile.used { background: #cfc4a8; color: #8a7f68; border-bottom-color: #b8ab8d; cursor: default; }
+.actions { display: flex; gap: 10px; align-items: center; }
+.small-btn {
+  font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; letter-spacing: 1px;
+  background: #f8f1de; color: #1f2a44; border: 2px solid #1f2a44; padding: 10px 14px; cursor: pointer;
+}
+.small-btn:hover:not(:disabled) { background: #e8dfc6; }
+.small-btn:disabled { opacity: .4; cursor: default; }
+.banner {
+  background: #2e7d32; color: #f8f1de; font-size: 20px; font-weight: bold; text-align: center;
+  padding: 10px; margin-bottom: 14px; letter-spacing: 1px;
+}
+
+/* ---- end screen ---- */
+.report { max-width: 460px; margin: 0 auto 16px; text-align: left; border-top: 1px solid #b8ab8d; }
+.report-row {
+  display: flex; justify-content: space-between; font-size: 18px;
+  padding: 10px 4px; border-bottom: 1px solid #b8ab8d;
+}
+.report-row b { letter-spacing: 1px; }
+.printed-head { text-align: center; }
+.end-printed { text-align: center; margin-bottom: 18px; }
+.end-printed li { display: inline-block; margin: 2px 10px; }
+.end-printed li b { letter-spacing: 2px; }
+.end-printed li span { color: #b3402a; font-weight: bold; }
+#endRating { font-size: 52px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
